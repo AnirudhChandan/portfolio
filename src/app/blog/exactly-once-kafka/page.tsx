@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArticleLayout, Section, Lead, Code } from "@/components/BlogUI";
+import { KafkaFigure } from "@/components/BlogFigures";
 
 export const metadata: Metadata = {
   title: "Exactly-once is mostly a marketing slide",
@@ -59,6 +60,8 @@ ON CONFLICT (message_id) DO NOTHING;
 
 -- 0 rows affected → we've seen this one before → skip the work`}</Code>
       </Section>
+
+      <KafkaFigure />
 
       <Section title="The offset trap">
         <p>

@@ -28,8 +28,12 @@ const RateLimitDemo = dynamic(() => import("@/components/RateLimitDemo"), {
   ssr: false,
   loading: Skeleton,
 });
+const PullThePlug = dynamic(() => import("@/components/PullThePlug"), {
+  ssr: false,
+  loading: Skeleton,
+});
 
-const SECTION_IDS = ["storage", "architecture", "sharding", "ratelimit"];
+const SECTION_IDS = ["storage", "architecture", "sharding", "ratelimit", "crash"];
 
 // The demos render client-side only, so when someone arrives via /lab#sharding the
 // browser has already tried (and failed) to scroll before the section exists. Wait
@@ -62,6 +66,7 @@ export default function LabContent() {
       <Architecture />
       <ShardingDemo />
       <RateLimitDemo />
+      <PullThePlug />
     </div>
   );
 }

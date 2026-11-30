@@ -1,0 +1,8 @@
+{
+  "seed": 7,
+  "calls": { "before": 175, "after": 12 },
+  "seconds": { "before": 15.6, "after": 2.4 },
+  "server": { "at": [0, 0, 1.55], "radius": 0.42 },
+  "database": { "top": [0, 0, -0.6], "radius": 0.85, "discs": 3, "height": 0.32, "gap": 0.05 },
+  "camera": { "at": [0, -6.4, 1.0], "look": [0, 0, 0], "fov": 38 }
+}

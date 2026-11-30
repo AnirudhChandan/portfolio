@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArticleLayout, Section, Lead, Code } from "@/components/BlogUI";
+import { RetryFigure } from "@/components/BlogFigures";
 
 export const metadata: Metadata = {
   title: "Your retry logic is a small DDoS you wrote yourself",
@@ -45,6 +46,8 @@ export default function RetryStorms() {
 delay = random.uniform(0, delay)     # full jitter
 time.sleep(delay)`}</Code>
       </Section>
+
+      <RetryFigure />
 
       <Section title="Know when to quit">
         <p>

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,6 +24,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const w = works.find((x) => x.slug === slug);
   if (!w) notFound();
+  const drawing = await readFile(join(process.cwd(), "public/blueprints", `${w.slug}.svg`), "utf8");
   return (
     <main className="min-h-screen pt-32 pb-28">
       <article className="max-w-2xl mx-auto px-5">
@@ -31,6 +34,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <h1 className="font-display font-bold text-4xl md:text-5xl text-slate-50 tracking-tight leading-tight mt-8 mb-4">{w.title}</h1>
         <p className="text-xl text-slate-300 leading-relaxed mb-3">{w.short}</p>
         <p className="text-sm text-slate-500 mb-10">{w.context}</p>
+        {/* Exploded drawing from blender/blueprint.py, inlined so the page CSS can colour it and open it on scroll. */}
+        <div className="max-w-sm mb-10" style={{ viewTransitionName: `bp-${w.slug}` }} dangerouslySetInnerHTML={{ __html: drawing }} />
 
         {w.stats && (
           <dl className="grid grid-cols-3 gap-4 mb-10 py-6 border-y border-white/[0.07]">

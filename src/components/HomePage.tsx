@@ -84,7 +84,8 @@ export default function HomePage({
         </dl>
       </section>
 
-      <div className="flex flex-col gap-24 md:gap-32 pb-24">
+      <div className="relative flex flex-col gap-24 md:gap-32 pb-24">
+        <div aria-hidden="true" className="request-line"><span /></div>
         {forRecruiters && <RecruiterCard audience={audience} />}
         <Work />
         <Experience />

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Gauge, Zap, ShieldAlert } from "lucide-react";
+import RateJar from "./RateJar";
 import SpotlightCard from "./SpotlightCard";
 
 interface Hit {
@@ -17,6 +18,8 @@ export default function RateLimitDemo() {
   const [hits, setHits] = useState<Hit[]>([]);
   const [running, setRunning] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [bucket, setBucket] = useState({ remaining: 5, limit: 5, reset: 0 });
+  const section = useRef<HTMLElement>(null);
 
   const fire = async () => {
     if (running) return;
@@ -33,6 +36,7 @@ export default function RateLimitDemo() {
           setRunning(false);
           return;
         }
+        if (typeof data.remaining === "number") setBucket({ remaining: data.remaining, limit: data.limit, reset: data.reset });
         setHits((prev) => [
           ...prev,
           {
@@ -54,7 +58,7 @@ export default function RateLimitDemo() {
   const blocked = hits.filter((h) => h.status === 429).length;
 
   return (
-    <section id="ratelimit" className="py-24 px-6 md:px-12 max-w-7xl mx-auto scroll-mt-32">
+    <section ref={section} id="ratelimit" className="py-24 px-6 md:px-12 max-w-7xl mx-auto scroll-mt-32">
       <div className="mb-12">
         <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-100 mb-6 flex items-center gap-4 tracking-tight">
           <span className="text-teal-400 font-display font-black text-2xl">04.</span> Rate Limiter
@@ -86,28 +90,31 @@ export default function RateLimitDemo() {
           </button>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-9 gap-2 mb-6 min-h-[64px]">
-          <AnimatePresence>
-            {hits.map((h) => (
-              <motion.div
-                key={h.i}
-                initial={{ opacity: 0, scale: 0.6, y: 8 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                className={`rounded-lg border p-2 flex flex-col items-center justify-center font-mono ${
-                  h.status === 429
-                    ? "border-red-500/50 bg-red-500/10 text-red-300"
-                    : h.ok
-                      ? "border-teal-500/40 bg-teal-500/10 text-teal-300"
-                      : "border-slate-700 bg-slate-800/40 text-slate-400"
-                }`}
-              >
-                <span className="text-sm font-bold">{h.status || "ERR"}</span>
-                <span className="text-[9px] text-slate-500">
-                  {h.remaining !== null ? `rem ${h.remaining}` : ""}
-                </span>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-6">
+          <RateJar {...bucket} near={section} />
+          <div className="grid grid-cols-3 sm:grid-cols-9 gap-2 min-h-[64px] flex-1">
+            <AnimatePresence>
+              {hits.map((h) => (
+                <motion.div
+                  key={h.i}
+                  initial={{ opacity: 0, scale: 0.6, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  className={`rounded-lg border p-2 flex flex-col items-center justify-center font-mono ${
+                    h.status === 429
+                      ? "border-red-500/50 bg-red-500/10 text-red-300"
+                      : h.ok
+                        ? "border-teal-500/40 bg-teal-500/10 text-teal-300"
+                        : "border-slate-700 bg-slate-800/40 text-slate-400"
+                  }`}
+                >
+                  <span className="text-sm font-bold">{h.status || "ERR"}</span>
+                  <span className="text-[9px] text-slate-500">
+                    {h.remaining !== null ? `rem ${h.remaining}` : ""}
+                  </span>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
         </div>
 
         {note ? (
