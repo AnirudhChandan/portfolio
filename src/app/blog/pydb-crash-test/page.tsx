@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleLayout, Section, Lead, Code, C, DemoCTA } from "@/components/BlogUI";
+import { CrashFigure } from "@/components/BlogFigures";
 
 export const metadata: Metadata = {
   title: "My database lost every committed write, and one test found it",
@@ -108,6 +109,8 @@ for txn in active.values():             # replay only what never committed
           already made it into the file changes nothing.
         </p>
       </Section>
+
+      <CrashFigure />
 
       <Section title="Testing it the way it fails">
         <p>

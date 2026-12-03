@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "model": "for s in request figures blueprint og notfound peacock world; do blender -b -P blender/$s.py || exit 1; done"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.0.8",
@@ -24,6 +25,7 @@
     "reactflow": "^11.11.4",
     "recharts": "^3.7.0",
     "resend": "^6.16.0",
+    "three": "^0.187.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -31,6 +33,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.0.3",
     "autoprefixer": "^10.4.24",
     "babel-plugin-react-compiler": "1.0.0",

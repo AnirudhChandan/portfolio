@@ -43,3 +43,6 @@ next-env.d.ts
 
 # AI context dumps
 repomix-output.xml
+
+# playwright-cli output
+.playwright-cli/

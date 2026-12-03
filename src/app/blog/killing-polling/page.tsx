@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArticleLayout, Section, Lead, Code } from "@/components/BlogUI";
+import { PollingFigure } from "@/components/BlogFigures";
 
 export const metadata: Metadata = {
   title: "We were polling our own database to death",
@@ -48,6 +49,8 @@ export default function KillingPolling() {
           A busy one sends exactly as much as it needs to.
         </p>
       </Section>
+
+      <PollingFigure />
 
       <Section title="The part that actually bit me">
         <p>

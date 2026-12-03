@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArticleLayout, Section, Lead, Code } from "@/components/BlogUI";
+import { NPlusOneFigure } from "@/components/BlogFigures";
 
 export const metadata: Metadata = {
   title: "53 endpoints, one lazy loop, 15.6 seconds",
@@ -59,6 +60,8 @@ for (const item of items) {
           nouns. Same fix every time.
         </p>
       </Section>
+
+      <NPlusOneFigure />
 
       <Section title="The habit that would&apos;ve caught all of it">
         <p>

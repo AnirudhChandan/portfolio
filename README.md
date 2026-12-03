@@ -12,6 +12,10 @@ browser instead of sitting in a repo.
     pager, B-Tree and write-ahead log, with a storage visualiser on top.
   - `src/lib/sharding` — consistent-hash ring and shard routing demo.
   - A token-bucket rate limiter you can hit (`/api/demo/rate-limit`, Upstash Redis).
+- **`blender/`** — Blender scripts for the site's 3D. `npm run model` re-renders everything in
+  `public/3d/` (matcaps, figure stills, 404, peacock), `public/blueprints/` (case-study drawings) and
+  `public/og/` (link previews). Layouts live in `src/lib/request-scene.json` and `src/lib/figures.json`,
+  which the browser scenes in `src/lib/scenes/` read too.
 - **`/blog`** — write-ups on exactly-once Kafka processing, lost updates,
   N+1 queries, retry storms, replacing polling with push, and building PyDB.
 - **API routes** — contact form (Resend, rate limited, zod-validated),

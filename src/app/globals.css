@@ -215,3 +215,87 @@ input:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .feather svg { animation: none; }
 }
+
+/* --- ONE REQUEST --- */
+/* A gold line in the right margin from Work to Contact. Its light is sticky, so it passes each
+   section while you read it: no JavaScript. Only shown where the margin is wide enough. */
+.request-line {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 6rem;
+  right: calc((100% - 56rem) / 4);
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(rgb(var(--teal-400) / 0), rgb(var(--teal-400) / 0.3) 6%, rgb(var(--teal-400) / 0.3) 94%, rgb(var(--teal-400) / 0));
+}
+@media (min-width: 1200px) { .request-line { display: block; } }
+.request-line span {
+  position: sticky;
+  top: 50vh;
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 9999px;
+  background: rgb(var(--teal-300));
+  box-shadow: 0 0 10px 2px rgb(var(--teal-400) / 0.55);
+}
+/* The light arrives: "Book a free call" glows as Contact scrolls into view. */
+.request-arrive { position: relative; }
+.request-arrive::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 22px 2px rgb(var(--teal-400) / 0.4), inset 0 0 0 1px rgb(var(--teal-400) / 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .request-arrive::after { animation: request-arrive linear both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
+  }
+}
+@keyframes request-arrive { to { opacity: 1; } }
+/* The N+1 stills come in a Night and a Morning version. */
+:root[data-theme="light"] .night-only, :root:not([data-theme="light"]) .morning-only { display: none; }
+
+/* --- BLUEPRINT DRAWINGS --- */
+/* Exploded line drawings of each case study (blender/blueprint.py writes public/blueprints/). The plates start
+   pressed together and spread apart over the first scroll; with reduced motion or no scroll timelines they just
+   show open. */
+.blueprint { display: block; width: 100%; height: auto; color: rgb(var(--teal-400)); }
+.blueprint .edge { stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.blueprint .plate { fill: currentColor; fill-opacity: 0.06; stroke: none; }
+.blueprint .flow { stroke: rgb(var(--gold-400)); stroke-width: 1.3; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+.blueprint .label { fill: rgb(var(--slate-300)); stroke: none; font: 500 26px var(--font-inter), sans-serif; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .blueprint .layer { animation: blueprint-open linear both; animation-timeline: scroll(root); animation-range: 0 40vh; }
+    .blueprint .flow { animation: blueprint-fade linear both; animation-timeline: scroll(root); animation-range: 20vh 40vh; }
+  }
+}
+@keyframes blueprint-open { from { transform: translateY(var(--shut)); } }
+@keyframes blueprint-fade { from { opacity: 0; } }
+/* The small drawings in the home Work list grow into this header on navigation (view-transition-name bp-<slug>
+   on both); with reduced motion the pages just swap. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
+
+/* --- 404 AND PEACOCK --- */
+/* Footer peacock (PeacockClip.tsx): the SVG is the closed bird and the Blender clip plays over it. The clip is
+   blended so the page colour shows through exactly, even where a browser decodes the video a shade off. */
+.peacock-clip :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: lighten; }
+:root[data-theme="light"] .peacock-clip :is(video, img) { mix-blend-mode: darken; }
+.peacock-clip video:not([data-playing]) { opacity: 0; }
+.peacock-clip img { display: none; }
+@media (prefers-reduced-motion: reduce) { .peacock-clip img { display: block; } }
+
+/* --- ONE REQUEST WORLD (prototype) --- */
+/* With the world on, its own gold line replaces the margin line. */
+:root[data-world="on"] .request-line { display: none; }
+/* While a figure holds the screen, the world steps back so the two scenes don't compete. */
+.world-layer { transition: opacity 0.4s ease; }
+:root[data-held] .world-layer { opacity: 0.2; }

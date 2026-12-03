@@ -22,7 +22,7 @@ export default function Contact() {
         </a>
         <button
           onClick={() => window.dispatchEvent(new CustomEvent("open-booking"))}
-          className="rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-slate-100 hover:bg-white/5"
+          className="request-arrive rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-slate-100 hover:bg-white/5"
         >
           Book a free call
         </button>

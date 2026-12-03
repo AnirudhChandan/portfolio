@@ -1,4 +1,5 @@
 import ThemeToggle from "./ThemeToggle";
+import WorldToggle from "./WorldToggle";
 
 // Absolute-hash hrefs so the nav works from sub-pages (e.g. /blog) too. Home and Lab drop on phones to fit.
 const navItems = [
@@ -23,6 +24,7 @@ export default function Navbar() {
             {item.name}
           </a>
         ))}
+        <WorldToggle />
         <ThemeToggle />
       </nav>
     </div>

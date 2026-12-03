@@ -6,7 +6,11 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CommandPalette from "@/components/CommandPalette";
 import Toaster from "@/components/Toaster";
-import { themeScript } from "@/components/ThemeToggle";
+import World from "@/components/World";
+
+// Inline before paint (kept here: a string exported from a "use client" file reaches the server as a stub).
+// Theme: stored choice, else the OS preference, else dark. World: on unless turned off, so the plain line doesn't flash.
+const bootScript = `try{var d=document.documentElement,t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t;if(localStorage.getItem('world')!=='off')d.dataset.world='on'}catch(e){}`;
 
 export const viewport: Viewport = {
   themeColor: [
@@ -79,7 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body
         className={`${inter.variable} ${fraunces.variable} font-sans relative text-slate-200 antialiased`}
       >
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -88,6 +92,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
 
+        <World />
         <Navbar />
 
         {children}

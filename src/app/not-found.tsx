@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ShieldAlert } from "lucide-react";
 
@@ -9,7 +10,19 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-24">
+    <main className="min-h-screen flex flex-col items-center justify-center px-4 py-24">
+      {/* The request light has fallen off the end of the line (blender/notfound.py). */}
+      {(["night", "morning"] as const).map((t) => (
+        <Image
+          key={t}
+          src={`/3d/404-${t}.webp`}
+          alt=""
+          width={400}
+          height={800}
+          sizes="8rem"
+          className={`${t}-only w-24 md:w-32 h-auto -mb-4 [mask-image:linear-gradient(transparent,#000_30%)]`}
+        />
+      ))}
       <div className="w-full max-w-lg bg-black/70 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden font-mono shadow-2xl">
         <div className="bg-white/5 border-b border-white/5 px-4 py-3 flex items-center justify-between">
           <div className="flex gap-2">

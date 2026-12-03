@@ -1,5 +1,8 @@
 // Footer vignette: a peacock on a sal branch with its train hanging down. A server component,
 // so the train outline and eye spots are computed at build time and ship as plain SVG.
+// PeacockClip plays the tail opening over it; blender/peacock.py rebuilds these shapes, so change both together.
+
+import PeacockClip from "@/components/PeacockClip";
 
 const rand = (() => {
   let s = 5; // fixed seed: identical output on every build
@@ -58,34 +61,36 @@ const leaves = [
 
 export default function FooterPeacock() {
   return (
-    <svg viewBox="730 95 485 400" aria-hidden="true" className="peacock w-44 md:w-56 h-auto">
-      <path className="bark" d="M1062,203 C1066,192 1068,184 1064,176 L1067,175 C1072,184 1070,193 1066,203Z" />
-      <path className="bark" d="M1215,168 C1150,176 1080,196 1010,206 C960,213 905,220 850,232 C842,234 838,240 846,242 C905,234 965,229 1015,224 C1090,216 1150,204 1215,200Z" />
-      <path className="train" d={train} />
-      <path className="strands" d={strands} />
-      {spots.map((t) => (
-        <g key={t} transform={t}>
-          <ellipse className="r1" rx="5" ry="7" />
-          <ellipse className="r3" rx="3.5" ry="5" cy=".8" />
-          <ellipse className="core" rx="1.9" ry="2.8" cy="1.4" />
-        </g>
-      ))}
-      <path className="bird" d="M904,212 C909,190 934,178 957,182 C972,185 979,196 975,206 C969,216 950,220 930,219 C917,218 907,217 904,212Z" />
-      <path className="bird" d="M957,192 C966,177 962,160 966,146 C968,138 975,133 980,135 C985,138 983,147 978,157 C973,170 976,182 972,195Z" />
-      <circle className="bird" cx="979" cy="134" r="7.5" />
-      <path className="bird" d="M985,132 L996,135.5 L985,139Z" />
-      <circle className="bird-eye" cx="981.5" cy="132.5" r="1.4" />
-      <g className="crest">
-        {[[968, 109], [972, 106], [977.5, 105], [983, 106], [987, 109]].map(([x, y]) => (
-          <g key={x}>
-            <line x1="978" y1="127" x2={x} y2={y} />
-            <circle cx={x} cy={y} r="2.2" />
+    <PeacockClip>
+      <svg viewBox="730 95 485 430" className="peacock w-full h-auto">
+        <path className="bark" d="M1062,203 C1066,192 1068,184 1064,176 L1067,175 C1072,184 1070,193 1066,203Z" />
+        <path className="bark" d="M1215,168 C1150,176 1080,196 1010,206 C960,213 905,220 850,232 C842,234 838,240 846,242 C905,234 965,229 1015,224 C1090,216 1150,204 1215,200Z" />
+        <path className="train" d={train} />
+        <path className="strands" d={strands} />
+        {spots.map((t) => (
+          <g key={t} transform={t}>
+            <ellipse className="r1" rx="5" ry="7" />
+            <ellipse className="r3" rx="3.5" ry="5" cy=".8" />
+            <ellipse className="core" rx="1.9" ry="2.8" cy="1.4" />
           </g>
         ))}
-      </g>
-      {leaves.map(([x, y, r, s]) => (
-        <path key={`${x}-${y}`} className="leaf" d={LEAF} transform={`translate(${x},${y}) rotate(${r}) scale(${s})`} />
-      ))}
-    </svg>
+        <path className="bird" d="M904,212 C909,190 934,178 957,182 C972,185 979,196 975,206 C969,216 950,220 930,219 C917,218 907,217 904,212Z" />
+        <path className="bird" d="M957,192 C966,177 962,160 966,146 C968,138 975,133 980,135 C985,138 983,147 978,157 C973,170 976,182 972,195Z" />
+        <circle className="bird" cx="979" cy="134" r="7.5" />
+        <path className="bird" d="M985,132 L996,135.5 L985,139Z" />
+        <circle className="bird-eye" cx="981.5" cy="132.5" r="1.4" />
+        <g className="crest">
+          {[[968, 109], [972, 106], [977.5, 105], [983, 106], [987, 109]].map(([x, y]) => (
+            <g key={x}>
+              <line x1="978" y1="127" x2={x} y2={y} />
+              <circle cx={x} cy={y} r="2.2" />
+            </g>
+          ))}
+        </g>
+        {leaves.map(([x, y, r, s]) => (
+          <path key={`${x}-${y}`} className="leaf" d={LEAF} transform={`translate(${x},${y}) rotate(${r}) scale(${s})`} />
+        ))}
+      </svg>
+    </PeacockClip>
   );
 }

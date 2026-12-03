@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArticleLayout, Section, Lead, Code, C, DemoCTA } from "@/components/BlogUI";
+import { RingFigure } from "@/components/BlogFigures";
 
 export const metadata: Metadata = {
   title: "Add one server, move 90% of your keys",
@@ -46,6 +47,8 @@ export default function ConsistentHashing() {
           add one server to ten.
         </p>
       </Section>
+
+      <RingFigure />
 
       <Section title="The ring">
         <p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArticleLayout, Section, Lead, Code } from "@/components/BlogUI";
+import { LostUpdateFigure } from "@/components/BlogFigures";
 
 export const metadata: Metadata = {
   title: "Two requests, one row, and a lost update",
@@ -58,6 +59,8 @@ WHERE id = $2 AND version = $3;
           there&apos;s no conflict and you pay almost nothing.
         </p>
       </Section>
+
+      <LostUpdateFigure />
 
       <Section title="When optimistic isn&apos;t enough">
         <p>
