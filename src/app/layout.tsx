@@ -20,7 +20,7 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axe
 
 const SITE_URL = "https://anirudhchandan.com";
 const DESCRIPTION =
-  "Backend engineer building APIs, data pipelines and databases — an EHR backend for 2,300+ clinics, a document-workflow platform, and PyDB, a storage engine written from scratch. Live demos and writing inside.";
+  "Backend engineer, 2.5+ years, Dehradun. APIs for an EHR used by 2,300+ clinics, a school gate-pass system wired to the gate readers, and a CCTV alert dashboard in daily use. Live demos inside.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -11,14 +11,15 @@ import SourceNote from "@/components/SourceNote";
 import Work from "@/components/Work";
 import WritingTeaser from "@/components/WritingTeaser";
 import { audiences, type Audience } from "@/lib/audience";
+import { EMAIL, PHONE, WHATSAPP_URL } from "@/lib/contact";
 import type { SourceId } from "@/lib/sources";
 import { track } from "@/lib/track";
 
 // Every number here is on the résumé or in portfolio-in/FACTS.md; src/lib/sources.ts says where.
 const proof: { n: string; l: string; src: SourceId }[] = [
   { n: "2,300+", l: "clinics on a platform I build for", src: "clinics" },
-  { n: "15.6s → 2.4s", l: "one slow page, after my fix", src: "nPlusOne" },
-  { n: "Sep 2026", l: "CCTV dashboard in daily use since", src: "cctv" },
+  { n: "15.6s → 2.4s", l: "one ERP list page, after my fix", src: "nPlusOne" },
+  { n: "0 → 1,435", l: "automated tests on that ERP, as team lead", src: "tests" },
 ];
 
 // feather and peacock are server-rendered SVG passed in from the page, so they ship no JavaScript.
@@ -35,36 +36,42 @@ export default function HomePage({
   const forRecruiters = audience !== "default";
   return (
     <main className="min-h-screen relative">
-      <section id="home" className="max-w-4xl mx-auto px-5 md:px-8 pt-32 md:pt-44 pb-24 scroll-mt-28">
+      <section id="home" className="max-w-4xl mx-auto px-5 md:px-8 pt-28 md:pt-40 pb-24 scroll-mt-28">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_16rem] gap-12 lg:gap-16 items-center">
           <div>
-            <h1 className="font-display font-bold tracking-tight text-slate-50 text-5xl leading-[1.05] mb-6">
+            <h1 className="font-display font-bold tracking-tight text-slate-50 text-4xl sm:text-5xl leading-[1.05] mb-6">
               Anirudh Chandan
             </h1>
-            <p className="font-display text-2xl text-slate-200 tracking-tight leading-snug mb-4">{a.headline}</p>
+            <p className="font-display text-2xl text-slate-200 tracking-tight leading-snug text-balance mb-4">{a.headline}</p>
             <p className="text-lg text-slate-400 leading-relaxed mb-8">
-              The systems behind clinics, construction companies and security teams. Based in India, open to remote
-              roles and freelance work.
+              2.5+ years · Node.js, TypeScript, Python, PostgreSQL, Redis · Dehradun, India, open to remote and on-site
+              roles.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <a
                 href={a.resume}
                 target="_blank"
                 onClick={() => track("resume_download", { audience, from: "hero" })}
                 className="rounded-xl bg-teal-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-teal-400"
               >
-                Download résumé
+                Download résumé (PDF)
               </a>
-              <button
-                onClick={() => window.dispatchEvent(new CustomEvent("open-booking"))}
-                className="rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-slate-100 hover:bg-white/5"
+              <a href={`mailto:${EMAIL}`} onClick={() => track("email_click", { from: "hero" })} className="text-sm text-slate-300 hover:text-teal-400">
+                {EMAIL}
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("whatsapp_click", { from: "hero" })}
+                className="text-sm text-slate-300 hover:text-teal-400 whitespace-nowrap"
               >
-                Book a free call
-              </button>
+                WhatsApp {PHONE}
+              </a>
             </div>
           </div>
 
-          <div className="relative max-w-64 w-full mx-auto lg:mx-0">
+          <div className="relative max-w-64 w-full mx-auto lg:mx-0 hidden lg:block">
             {feather}
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-white/[0.07] bg-slate-900">
               <Image src="/profile.jpeg" alt="Anirudh Chandan" fill priority className="object-cover" sizes="(min-width: 1024px) 16rem, 16rem" />
@@ -72,10 +79,10 @@ export default function HomePage({
           </div>
         </div>
 
-        <dl className="grid sm:grid-cols-3 gap-6 mt-16 pt-8 border-t border-white/[0.07]">
+        <dl className="grid sm:grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/[0.07]">
           {proof.map((p) => (
             <div key={p.l}>
-              <dt className="font-display font-bold text-2xl text-slate-50 tracking-tight">{p.n}</dt>
+              <dt className="font-display font-bold text-2xl text-slate-50 tracking-tight tabular-nums">{p.n}</dt>
               <dd className="text-sm text-slate-400 leading-snug mt-1">
                 <SourceNote id={p.src}>{p.l}</SourceNote>
               </dd>

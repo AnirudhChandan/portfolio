@@ -1,11 +1,6 @@
 // Short on purpose; the résumé (resume-src/resume_master.html) has the detail. Change both together.
+// Full-time jobs first, then part-time and contract work (his order).
 const experiences = [
-  {
-    company: "Independent contract work",
-    role: "Backend / Full-Stack Engineer",
-    period: "Aug 2026 – Present",
-    description: "Software for businesses in India and abroad: a document platform, a live CCTV dashboard and client websites.",
-  },
   {
     company: "Docplix",
     role: "Software Engineer",
@@ -17,6 +12,18 @@ const experiences = [
     role: "Software Engineer (promoted from intern)",
     period: "Feb 2024 – Oct 2025",
     description: "Data pipelines for tax software.",
+  },
+  {
+    company: "ProjAuto",
+    role: "Team Lead, Backend (part-time contract)",
+    period: "Mar 2026 – Present",
+    description: "A construction ERP used by about 20 companies: 711 of 1,100 commits, tests from 0 to 1,435, six CI/CD pipelines.",
+  },
+  {
+    company: "Independent contract work",
+    role: "Backend / Full-Stack Engineer",
+    period: "Aug 2026 – Present",
+    description: "Software for businesses in India and abroad: a school gate-pass system, a live CCTV dashboard and client websites.",
   },
 ];
 

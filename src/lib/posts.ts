@@ -75,9 +75,9 @@ export const posts: PostMeta[] = [
   },
   {
     slug: "n-plus-one",
-    title: "53 endpoints, one lazy loop, 15.6 seconds",
+    title: "One lazy loop, 175 queries, 15.6 seconds",
     excerpt:
-      "One page took 15.6 seconds to load. It wasn't a slow query. It was 101 fast ones. A short story about the N+1 problem and counting your round trips.",
+      "One page took 15.6 seconds to load. It wasn't a slow query. It was 175 fast ones. A short story about the N+1 problem and counting your round trips.",
     date: "July 2026",
     read: "6 min read",
     tag: "Performance · Databases",

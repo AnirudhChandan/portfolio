@@ -15,9 +15,10 @@ export const sources = {
       { label: "Case study", href: "/work/construction-erp" },
     ],
   },
-  cctv: {
-    detail: "I installed it on the guard-room PC at Max Estates, Dehradun. Their guard team uses it every day.",
-    links: [{ label: "Case study", href: "/work/max-estates" }],
+  tests: {
+    detail:
+      "Counted on the ERP's main development branch: 1,435 tests across 178 classes, where there were none when I joined. The code is private.",
+    links: [{ label: "Case study", href: "/work/construction-erp" }],
   },
 } satisfies Record<string, Source>;
 
