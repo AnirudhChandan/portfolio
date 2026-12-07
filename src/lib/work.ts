@@ -11,6 +11,7 @@ export type CaseStudy = {
   result?: string;
   stats?: { n: string; l: string }[];
   image?: { src: string; alt: string; width: number; height: number; caption: string };
+  video?: { src: string; poster: string; caption: string };
   links?: { label: string; href: string }[];
   problem: string;
   approach: string[];
@@ -41,6 +42,11 @@ export const proof: CaseStudy[] = [
       width: 1600,
       height: 1000,
       caption: "Parent, approver and guard screens. Demo data, not real cadets or parents.",
+    },
+    video: {
+      src: "/work/gate-trial.mp4",
+      poster: "/work/gate-trial.jpg",
+      caption: "Live gate trial, 3 Nov 2026: a pass issued by the system is scanned at the gate reader, and the barrier lifts. Faces and the number plate are blurred.",
     },
     problem:
       "Card readers and barriers were already installed at the gates, but nothing issued passes to them, and visit approvals ran on paper and email.",

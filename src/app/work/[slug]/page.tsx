@@ -50,6 +50,23 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </dl>
         )}
 
+        {w.video && (
+          <figure id="trial" className="mb-10 scroll-mt-28">
+            <video
+              src={w.video.src}
+              poster={w.video.poster}
+              controls
+              muted
+              playsInline
+              preload="none"
+              width={800}
+              height={478}
+              className="w-full h-auto rounded-xl border border-white/[0.07] bg-slate-900"
+            />
+            <figcaption className="text-sm text-slate-500 mt-2">{w.video.caption}</figcaption>
+          </figure>
+        )}
+
         {w.image && (
           <figure className="mb-10">
             <Image src={w.image.src} alt={w.image.alt} width={w.image.width} height={w.image.height} className="rounded-xl border border-white/[0.07]" sizes="(min-width: 672px) 42rem, 100vw" />
