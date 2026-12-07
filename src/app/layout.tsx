@@ -45,7 +45,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: SITE_URL,
     siteName: "Anirudh Chandan",
     title: "Anirudh Chandan | Backend & Systems Engineer",
     description: DESCRIPTION,

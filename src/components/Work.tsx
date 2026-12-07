@@ -82,8 +82,8 @@ function Card({ w }: { w: CaseStudy }) {
           Case study <span aria-hidden="true">→</span>
         </Link>
         {w.video && (
-          <Link href={`/work/${w.slug}#trial`} onClick={opened} className="text-teal-400 hover:text-teal-300">
-            Watch the gate trial (6 s) <span aria-hidden="true">→</span>
+          <Link href={`/work/${w.slug}#video`} onClick={opened} className="text-teal-400 hover:text-teal-300">
+            {w.video.label} <span aria-hidden="true">→</span>
           </Link>
         )}
         {w.links?.map((l) => (

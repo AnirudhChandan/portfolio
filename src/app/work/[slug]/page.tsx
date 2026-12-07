@@ -16,7 +16,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const w = works.find((x) => x.slug === slug);
   if (!w) return {};
-  return { title: w.title, description: w.short, alternates: { canonical: `/work/${w.slug}` } };
+  return {
+    title: w.title,
+    description: w.short,
+    alternates: { canonical: `/work/${w.slug}` },
+    openGraph: { type: "article", title: w.title, description: w.short },
+    twitter: { title: w.title, description: w.short },
+  };
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -51,7 +57,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         )}
 
         {w.video && (
-          <figure id="trial" className="mb-10 scroll-mt-28">
+          <figure id="video" className="mb-10 scroll-mt-28">
             <video
               src={w.video.src}
               poster={w.video.poster}
@@ -72,6 +78,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <Image src={w.image.src} alt={w.image.alt} width={w.image.width} height={w.image.height} className="rounded-xl border border-white/[0.07]" sizes="(min-width: 672px) 42rem, 100vw" />
             <figcaption className="text-sm text-slate-500 mt-2">{w.image.caption}</figcaption>
           </figure>
+        )}
+
+        {w.gallery && (
+          <div className="grid sm:grid-cols-2 gap-6 mb-10">
+            {w.gallery.map((g) => (
+              <figure key={g.src}>
+                <a href={g.src} target="_blank" rel="noopener noreferrer" className="block">
+                  <Image src={g.src} alt={g.alt} width={1600} height={1000} className="rounded-xl border border-white/[0.07]" sizes="(min-width: 672px) 20rem, 100vw" />
+                </a>
+                <figcaption className="text-sm text-slate-500 mt-2">{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         )}
 
         {w.slug === "gate-pass" && <GateFlow />}

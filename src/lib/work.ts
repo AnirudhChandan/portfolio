@@ -11,7 +11,8 @@ export type CaseStudy = {
   result?: string;
   stats?: { n: string; l: string }[];
   image?: { src: string; alt: string; width: number; height: number; caption: string };
-  video?: { src: string; poster: string; caption: string };
+  video?: { src: string; poster: string; caption: string; label: string };
+  gallery?: { src: string; alt: string; caption: string }[]; // 1600×1000 demo-data screenshots
   links?: { label: string; href: string }[];
   problem: string;
   approach: string[];
@@ -47,6 +48,7 @@ export const proof: CaseStudy[] = [
       src: "/work/gate-trial.mp4",
       poster: "/work/gate-trial.jpg",
       caption: "Live gate trial, 3 Nov 2026: a pass issued by the system is scanned at the gate reader, and the barrier lifts. Faces and the number plate are blurred.",
+      label: "Watch the gate trial (6 s)",
     },
     problem:
       "Card readers and barriers were already installed at the gates, but nothing issued passes to them, and visit approvals ran on paper and email.",
@@ -84,6 +86,34 @@ export const proof: CaseStudy[] = [
       height: 1111,
       caption: "The guard screen. Demo data, not residents' records.",
     },
+    video: {
+      src: "/work/max-estates-flow.mp4",
+      poster: "/work/max-estates-flow.jpg",
+      caption: "A guard checks two alerts: one tap, a short Undo window, then a one-tap reason. Demo data with made-up camera names.",
+      label: "Watch a guard check an alert (16 s)",
+    },
+    gallery: [
+      {
+        src: "/work/max-estates-tv.jpg",
+        alt: "Wall-TV view: a red banner reading 15 alerts need checking above the main camera and a strip of eight camera tiles",
+        caption: "The wall-TV view: one line the whole room can read. The cameras show a test pattern here, not real footage.",
+      },
+      {
+        src: "/work/max-estates-history.jpg",
+        alt: "Alert history with filters by date, status and type; checked alerts show who checked them and the reason",
+        caption: "Alert history: every alert, who checked it and why, with filters, print and download.",
+      },
+      {
+        src: "/work/max-estates-analytics.jpg",
+        alt: "Analytics page: a plain-words summary of the week's alerts above six number tiles",
+        caption: "Analytics in plain words for the manager: what happened, how fast guards checked, and patrols kept.",
+      },
+      {
+        src: "/work/max-estates-patrol.jpg",
+        alt: "Patrol page: a day timeline for each checkpoint showing rounds made and missed",
+        caption: "Patrol timers: rounds made and missed at each checkpoint, by day and night.",
+      },
+    ],
     problem:
       "An AI camera box could spot intrusions, falls, animals and empty posts, but nobody could act on those alerts. Guards needed one screen they could use half-asleep, and management needed to know whether the patrol route was actually walked.",
     approach: [
