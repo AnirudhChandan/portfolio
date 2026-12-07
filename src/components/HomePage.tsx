@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import Contact from "@/components/Contact";
@@ -22,6 +23,30 @@ const proof: { n: string; l: string; src: SourceId }[] = [
   { n: "0 → 1,435", l: "automated tests on that ERP, as team lead", src: "tests" },
 ];
 
+// What the work above says about how I work; each line points at its proof.
+const habits = [
+  {
+    h: "I measure before I change anything.",
+    p: "On the ERP I audited 53 endpoints first and found 39 N+1 problems, then fixed the worst. One page went from 15.6 s to 2.4 s.",
+    proof: { label: "ERP case study", href: "/work/construction-erp" },
+  },
+  {
+    h: "I leave it tested.",
+    p: "1,435 tests on the ERP where there were none, six CI/CD pipelines, and 20 scripted test conversations for the AI agent.",
+    proof: { label: "AI agent case study", href: "/work/lead-reply-agent" },
+  },
+  {
+    h: "I stay after launch.",
+    p: "I installed the Max Estates dashboard myself and have supported it since September 2026. RIMC got a written handover and runs its system on its own server.",
+    proof: { label: "CCTV case study", href: "/work/max-estates" },
+  },
+  {
+    h: "I say what isn't done.",
+    p: "Every project here is labelled live, preview or prototype, and each case study says what is still open.",
+    proof: { label: "Gate-pass case study", href: "/work/gate-pass" },
+  },
+];
+
 // feather and peacock are server-rendered SVG passed in from the page, so they ship no JavaScript.
 export default function HomePage({
   audience = "default",
@@ -39,6 +64,13 @@ export default function HomePage({
       <section id="home" className="max-w-4xl mx-auto px-5 md:px-8 pt-28 md:pt-40 pb-24 scroll-mt-28">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_16rem] gap-12 lg:gap-16 items-center">
           <div>
+            <Link
+              href="/work/gate-pass"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-teal-400 mb-6"
+            >
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-teal-400" />
+              Dec 2026: RIMC gate-pass system handed over <span aria-hidden="true">→</span>
+            </Link>
             <h1 className="font-display font-bold tracking-tight text-slate-50 text-4xl sm:text-5xl leading-[1.05] mb-6">
               Anirudh Chandan
             </h1>
@@ -89,11 +121,28 @@ export default function HomePage({
             </div>
           ))}
         </dl>
+        <p className="text-sm text-slate-500 mt-6">
+          Built software for Docplix, Genpact, ProjAuto, RIMC Dehradun and Max Estates. Click any dotted line above to see where that number comes from.
+        </p>
       </section>
 
       <div className="flex flex-col gap-24 md:gap-32 pb-24">
         {forRecruiters && <RecruiterCard audience={audience} />}
         <Work />
+        <section id="how-i-work" className="max-w-4xl mx-auto w-full px-5 md:px-8 scroll-mt-28">
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-slate-50 tracking-tight mb-8">How I work</h2>
+          <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-8">
+            {habits.map((x) => (
+              <li key={x.h}>
+                <h3 className="font-display font-bold text-lg text-slate-100">{x.h}</h3>
+                <p className="text-slate-400 leading-relaxed mt-1">{x.p}</p>
+                <Link href={x.proof.href} className="inline-block mt-2 text-sm font-semibold text-teal-400 hover:text-teal-300">
+                  {x.proof.label} <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <Experience />
         {!forRecruiters && <Services />}
         <WritingTeaser />
@@ -107,6 +156,7 @@ export default function HomePage({
           <a href="https://github.com/AnirudhChandan" target="_blank" rel="noopener noreferrer" className="hover:text-teal-400">GitHub</a>
           <a href="https://www.linkedin.com/in/anirudh-chandan/" target="_blank" rel="noopener noreferrer" className="hover:text-teal-400">LinkedIn</a>
           <a href="https://leetcode.com/u/crytondre/" target="_blank" rel="noopener noreferrer" className="hover:text-teal-400">LeetCode</a>
+          <a href="https://github.com/AnirudhChandan/portfolio" target="_blank" rel="noopener noreferrer" className="hover:text-teal-400">This site&apos;s code</a>
           <a href="/now" className="hover:text-teal-400">Now</a>
           <a href="/checklist" className="hover:text-teal-400">Hiring a developer?</a>
         </nav>

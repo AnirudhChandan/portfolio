@@ -25,7 +25,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
           <div style={{ width: "14px", height: "14px", borderRadius: "9999px", background: "#3cc4b4" }} />
           <div style={{ fontSize: "22px", letterSpacing: "6px", color: "#e2b65c", textTransform: "uppercase" }}>
-            System Status: Online
+            Backend engineer · 2.5+ years · Dehradun
           </div>
         </div>
 
@@ -34,12 +34,12 @@ export default function OpengraphImage() {
             Anirudh Chandan
           </div>
           <div style={{ fontSize: "40px", fontWeight: 600, color: "#c8c6d3", marginTop: "12px" }}>
-            I build scalable backend systems.
+            Software people rely on, with proof.
           </div>
         </div>
 
         <div style={{ display: "flex", gap: "16px", fontSize: "24px", color: "#8c8a9a" }}>
-          {["PyDB · B-Tree Engine", "Distributed Systems", "API Design"].map((t) => (
+          {["EHR for 2,300+ clinics", "ERP team lead · 1,435 tests", "Live at a school gate"].map((t) => (
             <div
               key={t}
               style={{
