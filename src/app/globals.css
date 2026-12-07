@@ -215,3 +215,9 @@ input:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .feather svg { animation: none; }
 }
+
+/* GateFlow: a step's outline fades in and stays lit (opacity only). */
+@keyframes flow-step {
+  from { opacity: 0; }
+  40%, to { opacity: 1; }
+}

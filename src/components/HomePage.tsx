@@ -9,6 +9,7 @@ import Experience from "@/components/Experience";
 import RecruiterCard from "@/components/RecruiterCard";
 import Services from "@/components/Services";
 import SourceNote from "@/components/SourceNote";
+import Testimonials from "@/components/Testimonials";
 import Work from "@/components/Work";
 import WritingTeaser from "@/components/WritingTeaser";
 import { audiences, type Audience } from "@/lib/audience";
@@ -143,6 +144,7 @@ export default function HomePage({
             ))}
           </ul>
         </section>
+        <Testimonials />
         <Experience />
         {!forRecruiters && <Services />}
         <WritingTeaser />

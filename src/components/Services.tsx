@@ -1,5 +1,4 @@
 import { industries } from "@/lib/industries";
-import Testimonials from "./Testimonials";
 
 const services = [
   { title: "Custom software and dashboards", desc: "Internal tools shaped around how your team actually works." },
@@ -56,7 +55,6 @@ export default function Services() {
         ))}
       </p>
 
-      <Testimonials />
     </section>
   );
 }

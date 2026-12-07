@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CaseStudyBody from "@/components/CaseStudyBody";
+import GateFlow from "@/components/GateFlow";
 import { works } from "@/lib/work";
 
 // One page per case study, so a recruiter or client can be sent a link to a single project.
@@ -55,6 +56,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <figcaption className="text-sm text-slate-500 mt-2">{w.image.caption}</figcaption>
           </figure>
         )}
+
+        {w.slug === "gate-pass" && <GateFlow />}
 
         <CaseStudyBody study={w} />
 
